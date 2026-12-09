@@ -253,33 +253,52 @@ export default function PujaHavanPage() {
                     </div>
 
                     <div className="mt-6 space-y-2.5 pt-2">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openWithService(serviceLabel)}
-                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:from-amber-600 hover:to-orange-600"
+                      <button
+                        type="button"
+                        onClick={() => openWithService(serviceLabel)}
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm transition hover:from-amber-600 hover:to-orange-600"
+                      >
+                        <span aria-hidden="true">🪷</span>
+                        <span>
+                          {pkg.id === "lalita-mahavishesh"
+                            ? t({
+                                hi: `${serviceLabel} — अभी पूछताछ करें`,
+                                en: `${serviceLabel} — Enquire Now`,
+                              })
+                            : t({
+                                hi: `${serviceLabel} — अभी बुक करें`,
+                                en: `${serviceLabel} — Book Now`,
+                              })}
+                        </span>
+                      </button>
+
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <a
+                          href={`tel:${PANDIT_INFO.primaryPhone}`}
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-temple-maroon shadow-2xs transition hover:border-amber-400 hover:bg-amber-50/70"
                         >
+                          <PhoneIcon className="h-4 w-4 text-rose-500 shrink-0" />
                           <span>
-                            {t({ hi: "परामर्श / बुक करें →", en: "Consult / Book →" })}
+                            {t({
+                              hi: "मार्गदर्शन के लिए कॉल करें",
+                              en: "Call for Guidance",
+                            })}
                           </span>
-                        </button>
+                        </a>
 
                         <a
                           href={getWhatsAppBookingUrl(locale, whatsappMsg)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label="WhatsApp"
-                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm transition hover:scale-105 hover:bg-[#1ebe5d]"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-temple-maroon shadow-2xs transition hover:border-amber-400 hover:bg-amber-50/70"
                         >
-                          <WhatsAppIcon className="h-5 w-5" />
-                        </a>
-
-                        <a
-                          href={`tel:${PANDIT_INFO.primaryPhone}`}
-                          aria-label="Call Now"
-                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300 bg-white text-temple-maroon shadow-2xs transition hover:bg-amber-50"
-                        >
-                          <PhoneIcon className="h-5 w-5" />
+                          <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" />
+                          <span>
+                            {t({
+                              hi: "WhatsApp चैट",
+                              en: "WhatsApp Chat",
+                            })}
+                          </span>
                         </a>
                       </div>
                     </div>
