@@ -24,3 +24,22 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes mantraScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mantra-marquee {
+  display: flex;
+  width: max-content;
+  animation: mantraScroll 26s linear infinite;
+}
+
+.animate-mantra-marquee:hover {
+  animation-play-state: paused;
+}

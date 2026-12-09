@@ -1,36 +1,35 @@
 ﻿"use client";
+
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+
+export function LanguageSwitcher() {
   const { locale, setLocale } = useLanguage();
+
   return (
     <div
-      className="inline-flex items-center rounded-full border border-amber-300 bg-temple-card p-0.5 text-xs font-semibold shadow-2xs"
       role="group"
-      aria-label="Language switcher"
+      aria-label="Language Selector"
+      className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50/90 p-0.5 shadow-2xs"
     >
       <button
         type="button"
         onClick={() => setLocale("hi")}
-        className={`rounded-full transition ${
-          compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1"
-        } ${
+        className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition ${
           locale === "hi"
-            ? "bg-amber-600 text-white"
-            : "text-temple-text/80 hover:text-temple-maroon"
+            ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-2xs"
+            : "text-temple-maroon hover:bg-amber-100"
         }`}
       >
-        हिं
+        हिन्दी
       </button>
       <button
         type="button"
         onClick={() => setLocale("en")}
-        className={`rounded-full transition ${
-          compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1"
-        } ${
+        className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition ${
           locale === "en"
-            ? "bg-amber-600 text-white"
-            : "text-temple-text/80 hover:text-temple-maroon"
+            ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-2xs"
+            : "text-temple-maroon hover:bg-amber-100"
         }`}
       >
         EN
