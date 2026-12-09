@@ -41,6 +41,24 @@ export interface StepItem {
 
 export interface BenefitItem {
   title: LocalizedString;
+  description?: LocalizedString;
+}
+
+export interface QuickStripItem {
+  id: string;
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  href: string;
+  icon: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  name: LocalizedString;
+  location: LocalizedString;
+  ritual: LocalizedString;
+  quote: LocalizedString;
+  rating: number;
 }
 
 export type GalleryCategoryKey = "all" | "mandir" | "puja" | "havan" | "videos";
@@ -130,6 +148,37 @@ export const UI_LABELS = {
     en: "Contact Information",
   },
 };
+
+export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
+  {
+    id: "puja",
+    title: { hi: "माँ बगलामुखी पूजा", en: "Baglamukhi Puja" },
+    subtitle: { hi: "संकल्प व वैदिक विधि", en: "Sankalp & Vedic Ritual" },
+    href: "/puja-havan#puja",
+    icon: "🪷",
+  },
+  {
+    id: "havan",
+    title: { hi: "विशेष हवन पैकेज", en: "Special Havan" },
+    subtitle: { hi: "41, 51 व 108 औषधि विधान", en: "41, 51 & 108 Herb Rituals" },
+    href: "/puja-havan#havan-packages",
+    icon: "🔥",
+  },
+  {
+    id: "mandir",
+    title: { hi: "नलखेड़ा मंदिर दर्शन", en: "Nalkheda Mandir" },
+    subtitle: { hi: "पावन स्थल व परंपरा", en: "Sacred Site & Tradition" },
+    href: "/mandir",
+    icon: "🏛️",
+  },
+  {
+    id: "guidance",
+    title: { hi: "मुहूर्त व परामर्श", en: "Muhurat & Guidance" },
+    subtitle: { hi: "कॉल या WhatsApp सहायता", en: "Call or WhatsApp Help" },
+    href: "/contact",
+    icon: "📞",
+  },
+];
 
 export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
   {
@@ -450,6 +499,111 @@ export const WHY_CHOOSE_ITEMS: BenefitItem[] = [
   },
 ];
 
+export const PANDIT_EDUCATION_LIST: BenefitItem[] = [
+  {
+    title: { hi: "वैदिक कर्मकांड एवं पूजन विधि", en: "Vedic Karmakand & Puja Vidhi" },
+    description: {
+      hi: "पारंपरिक शास्त्रीय पद्धति के अनुसार पूजा, हवन व अनुष्ठान का अभ्यास।",
+      en: "Trained in classical Vedic rituals, sankalp, and havan procedures.",
+    },
+  },
+  {
+    title: {
+      hi: "माँ बगलामुखी अनुष्ठान परंपरा",
+      en: "Baglamukhi Ritual Tradition",
+    },
+    description: {
+      hi: "नलखेड़ा मंदिर की धार्मिक परंपरा एवं मंत्रोच्चार का विधिवत पालन।",
+      en: "Grounded in Nalkheda temple traditions and accurate mantra recitation.",
+    },
+  },
+  {
+    title: {
+      hi: "शुभ मुहूर्त एवं धार्मिक परामर्श",
+      en: "Muhurat & Spiritual Guidance",
+    },
+    description: {
+      hi: "भक्तों को शुभ समय, सामग्री व अनुष्ठान से जुड़ी स्पष्ट जानकारी।",
+      en: "Clear guidance on auspicious timing, samagri, and temple rituals.",
+    },
+  },
+];
+
+export const PANDIT_QUALITIES: BenefitItem[] = [
+  {
+    title: { hi: "शुद्ध उच्चारण एवं शास्त्रीय मर्यादा", en: "Clear Chanting & Vedic Discipline" },
+  },
+  {
+    title: { hi: "शांत, विनम्र एवं भक्त-अनुकूल व्यवहार", en: "Calm & Devotee-Friendly Guidance" },
+  },
+  {
+    title: { hi: "संकल्प के अनुसार स्पष्ट परामर्श", en: "Clear Sankalp-Based Guidance" },
+  },
+  {
+    title: { hi: "समयबद्ध एवं व्यवस्थित अनुष्ठान", en: "Punctual & Well-Organized Rituals" },
+  },
+];
+
+export const TRUST_PILLARS: BenefitItem[] = [
+  {
+    title: { hi: "पारंपरिक वैदिक विधि", en: "Authentic Vedic Method" },
+    description: {
+      hi: "बिना अनावश्यक जटिलता के शास्त्रीय विधि से अनुष्ठान।",
+      en: "Rituals conducted faithfully according to traditional Vedic practices.",
+    },
+  },
+  {
+    title: { hi: "पारदर्शी मार्गदर्शन", en: "Transparent Guidance" },
+    description: {
+      hi: "पूजा, हवन व दक्षिणा से जुड़ी स्पष्ट जानकारी पहले ही उपलब्ध।",
+      en: "Clear upfront details regarding ritual duration, samagri, and dakshina.",
+    },
+  },
+  {
+    title: { hi: "व्यक्तिगत ध्यान व श्रद्धा", en: "Personal Attention & Devotion" },
+    description: {
+      hi: "प्रत्येक भक्त के संकल्प को पूर्ण श्रद्धा व सम्मान के साथ संपन्न करना।",
+      en: "Every devotee's sankalp is respected and guided with care.",
+    },
+  },
+];
+
+export const TESTIMONIALS_DATA: TestimonialItem[] = [
+  {
+    id: "rev-1",
+    name: { hi: "राजेश पाटीदार", en: "Rajesh Patidar" },
+    location: { hi: "इंदौर, म.प्र.", en: "Indore, M.P." },
+    ritual: { hi: "विशेष हवन", en: "Vishesh Havan" },
+    quote: {
+      hi: "नलखेड़ा में पंडित पंकज शर्मा जी द्वारा कराया गया हवन अत्यंत शांत और शास्त्रोक्त रहा। हर विधि विस्तार से समझाई गई।",
+      en: "The Havan conducted by Pandit Pankaj Sharma Ji at Nalkheda was peaceful, orderly, and clearly explained.",
+    },
+    rating: 5,
+  },
+  {
+    id: "rev-2",
+    name: { hi: "सुनीता जोशी", en: "Sunita Joshi" },
+    location: { hi: "उज्जैन, म.प्र.", en: "Ujjain, M.P." },
+    ritual: { hi: "माँ बगलामुखी पूजा", en: "Maa Baglamukhi Puja" },
+    quote: {
+      hi: "बुकिंग से लेकर पूजा संपन्न होने तक पूरा मार्गदर्शन सहज और भरोसेमंद मिला। परिवार को मन की शांति मिली।",
+      en: "From initial inquiry to ritual completion, the guidance was clear, respectful, and comforting for our family.",
+    },
+    rating: 5,
+  },
+  {
+    id: "rev-3",
+    name: { hi: "अमित शर्मा", en: "Amit Sharma" },
+    location: { hi: "कोटा, राजस्थान", en: "Kota, Rajasthan" },
+    ritual: { hi: "महाविशेष हवन (41 औषधीय)", en: "Mahavishesh Havan (41 Herbs)" },
+    quote: {
+      hi: "WhatsApp और कॉल पर समय व सामग्री की सही जानकारी मिली। अनुष्ठान पूर्ण श्रद्धा और समयबद्धता से हुआ।",
+      en: "Timely guidance over call and WhatsApp made planning easy, and the ritual was conducted with devotion.",
+    },
+    rating: 5,
+  },
+];
+
 export const GALLERY_TABS: { key: GalleryCategoryKey; label: LocalizedString }[] = [
   { key: "all", label: { hi: "सभी", en: "All" } },
   { key: "mandir", label: { hi: "मंदिर दृश्य", en: "Mandir" } },
@@ -504,3 +658,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
   },
 ];
+
+export const GALLERY_PHOTOS: GalleryItem[] = GALLERY_ITEMS.filter(
+  (item) => item.type === "image"
+);
