@@ -1,5 +1,29 @@
 ﻿import React from "react";
 
+export function OmSymbol({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center justify-center font-extrabold leading-none text-amber-600 ${className}`}
+      aria-hidden="true"
+    >
+      ॐ
+    </span>
+  );
+}
+
+export function LotusDivider({ className = "my-2" }: { className?: string }) {
+  return (
+    <div
+      className={`flex items-center justify-center gap-2 text-xs font-bold text-amber-600 ${className}`}
+      aria-hidden="true"
+    >
+      <span className="h-[1px] w-10 bg-amber-300" />
+      <span>🪷</span>
+      <span className="h-[1px] w-10 bg-amber-300" />
+    </div>
+  );
+}
+
 export function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg
