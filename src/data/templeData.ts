@@ -149,6 +149,65 @@ export const UI_LABELS = {
   },
 };
 
+export const EIGHT_SANKALP: BenefitItem[] = [
+  {
+    title: { hi: "शांति एवं स्थिरता", en: "Peace & Stability" },
+    description: {
+      hi: "मन, घर और कार्यक्षेत्र में संतुलन व शांति।",
+      en: "Calmness and balance in home and daily life.",
+    },
+  },
+  {
+    title: { hi: "बाधा निवारण", en: "Obstacle Removal" },
+    description: {
+      hi: "कठिनाइयों व रुकावटों के समाधान हेतु संकल्प।",
+      en: "Sankalp for clarity and overcoming hurdles.",
+    },
+  },
+  {
+    title: { hi: "सकारात्मक ऊर्जा", en: "Positive Energy" },
+    description: {
+      hi: "वैदिक मंत्रों व शुद्ध आहुति से पवित्र वातावरण।",
+      en: "Uplifting environment through Vedic chants.",
+    },
+  },
+  {
+    title: { hi: "पारिवारिक सद्भाव", en: "Family Harmony" },
+    description: {
+      hi: "परिवार में आपसी समझ और शुभ संस्कार।",
+      en: "Mutual harmony and devotional values at home.",
+    },
+  },
+  {
+    title: { hi: "कार्य सिद्धि", en: "Auspicious Progress" },
+    description: {
+      hi: "शुभ कार्यों व नए आरंभ के लिए आशीर्वाद।",
+      en: "Blessings for new beginnings and steady growth.",
+    },
+  },
+  {
+    title: { hi: "आत्मबल व विवेक", en: "Inner Strength" },
+    description: {
+      hi: "निर्णय क्षमता, धैर्य और आत्मविश्वास की वृद्धि।",
+      en: "Steady focus, patience, and discernment.",
+    },
+  },
+  {
+    title: { hi: "शुभ मुहूर्त विधान", en: "Auspicious Timing" },
+    description: {
+      hi: "उचित तिथि व समय के अनुसार शास्त्रीय पूजन।",
+      en: "Rituals aligned with traditional muhurat.",
+    },
+  },
+  {
+    title: { hi: "माँ की कृपा", en: "Divine Blessings" },
+    description: {
+      hi: "नलखेड़ा मंदिर की पावन परंपरा में श्रद्धा व सेवा।",
+      en: "Devotion rooted in Nalkheda temple tradition.",
+    },
+  },
+];
+
 export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
   {
     id: "puja",
