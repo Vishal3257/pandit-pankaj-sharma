@@ -77,7 +77,7 @@ export const PANDIT_INFO = {
   whatsappNumber: "919644182421",
   displayPrimaryPhone: "+91 96441 82421",
   displayWhatsappNumber: "+91 96441 82421",
-  email: "contact@panditji.in",
+  email: "pankajsharma17091996@gmail.com",
   logoImage: "/logo.jpg",
   heroImage: "/media/mandir/mandir-banner.jpg",
   baglamukhiMantra: {

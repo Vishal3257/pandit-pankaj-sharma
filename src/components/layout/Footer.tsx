@@ -20,10 +20,10 @@ export function Footer() {
   const { locale, t } = useLanguage();
 
   return (
-    <footer className="w-full border-t border-amber-200 bg-temple-surface/85 text-temple-text">
+    <footer className="w-full border-t border-amber-200 bg-temple-surface text-temple-text">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        {/* Top CTA Banner Card */}
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-300/90 bg-temple-bg p-5 shadow-2xs lg:flex-row lg:items-center">
+        {/* Top CTA Banner Card (Solid Cream, No Gradient) */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-300 bg-temple-bg p-5 shadow-2xs lg:flex-row lg:items-center">
           <div>
             <p className="text-xs font-extrabold text-amber-700">
               {t({
@@ -168,7 +168,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-amber-200/90 pt-4 text-xs text-temple-text/75 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-amber-200 pt-4 text-xs text-temple-text/75 sm:flex-row">
           <div className="font-semibold text-temple-maroon">
             {t({
               hi: "|| जय माँ बगलामुखी || • पंडित पंकज शर्मा",
