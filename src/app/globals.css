@@ -2,20 +2,20 @@
 
 @theme inline {
   --color-temple-bg: #fffdf7;
-  --color-temple-surface: #fdf2d6;
+  --color-temple-surface: #fceabb;
   --color-temple-card: #ffffff;
   --color-temple-maroon: #3d1409;
-  --color-temple-text: #2e170e;
+  --color-temple-text: #2b140b;
   --color-temple-whatsapp: #25d366;
   --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
 }
 
 :root {
   --temple-bg: #fffdf7;
-  --temple-surface: #fdf2d6;
+  --temple-surface: #fceabb;
   --temple-card: #ffffff;
   --temple-maroon: #3d1409;
-  --temple-text: #2e170e;
+  --temple-text: #2b140b;
   --temple-saffron: #f59e0b;
   --temple-orange: #ea580c;
   --temple-whatsapp: #25d366;
