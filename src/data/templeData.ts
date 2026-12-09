@@ -11,6 +11,7 @@ export interface PujaHavanService {
   subtitle: LocalizedString;
   description: LocalizedString;
   image: string;
+  featuredHome?: boolean;
 }
 
 export interface HavanPackage {
@@ -46,6 +47,7 @@ export interface BenefitItem {
 
 export interface QuickStripItem {
   id: string;
+  label: LocalizedString;
   title: LocalizedString;
   subtitle: LocalizedString;
   href: string;
@@ -55,9 +57,11 @@ export interface QuickStripItem {
 export interface TestimonialItem {
   id: string;
   name: LocalizedString;
+  city: LocalizedString;
   location: LocalizedString;
   ritual: LocalizedString;
   quote: LocalizedString;
+  avatar: string;
   rating: number;
 }
 
@@ -68,6 +72,7 @@ export interface GalleryItem {
   category: Exclude<GalleryCategoryKey, "all">;
   type: "image" | "video";
   src: string;
+  image: string;
   poster?: string;
   title: LocalizedString;
   caption: LocalizedString;
@@ -90,14 +95,21 @@ export const PANDIT_INFO = {
     hi: "माँ बगलामुखी मंदिर, नलखेड़ा, जिला आगर मालवा (म.प्र.)",
     en: "Maa Baglamukhi Temple, Nalkheda, Dist. Agar Malwa (M.P.)",
   },
+  fullAddress: {
+    hi: "माँ बगलामुखी मंदिर प्रांगण, नलखेड़ा, जिला आगर मालवा, मध्य प्रदेश — 465445",
+    en: "Maa Baglamukhi Temple Premises, Nalkheda, Dist. Agar Malwa, Madhya Pradesh — 465445",
+  },
   primaryPhone: "+919644182421",
   secondaryPhone: "+919644182421",
   whatsappNumber: "919644182421",
   displayPrimaryPhone: "+91 96441 82421",
+  displaySecondaryPhone: "+91 96441 82421",
   displayWhatsappNumber: "+91 96441 82421",
   email: "pankajsharma17091996@gmail.com",
   logoImage: "/logo.jpg",
   heroImage: "/media/mandir/mandir-banner.jpg",
+  heroBannerImage: "/media/mandir/mandir-banner.jpg",
+  panditPhoto: "/media/puja/puja-1.jpg",
   baglamukhiMantra: {
     hi: "॥ ॐ ह्लीं बगलामुखी सर्वदुष्टानां वाचं मुखं पदं स्तम्भय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा ॥",
     en: "|| Om Hleem Baglamukhi Sarvadushtanam Vacham Mukham Padam Stambhaya Jihvam Keelaya Buddhim Vinashaya Hleem Om Swaha ||",
@@ -115,6 +127,10 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const UI_LABELS = {
+  jaiMataDi: {
+    hi: "॥ जय माँ बगलामुखी • नलखेड़ा धाम ॥",
+    en: "|| Jai Maa Baglamukhi • Nalkheda Dham ||",
+  },
   whatsappButton: {
     hi: "WhatsApp",
     en: "WhatsApp",
@@ -211,6 +227,7 @@ export const EIGHT_SANKALP: BenefitItem[] = [
 export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
   {
     id: "puja",
+    label: { hi: "माँ बगलामुखी पूजा", en: "Baglamukhi Puja" },
     title: { hi: "माँ बगलामुखी पूजा", en: "Baglamukhi Puja" },
     subtitle: { hi: "संकल्प व वैदिक विधि", en: "Sankalp & Vedic Ritual" },
     href: "/puja-havan#puja",
@@ -218,6 +235,7 @@ export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
   },
   {
     id: "havan",
+    label: { hi: "विशेष हवन पैकेज", en: "Special Havan" },
     title: { hi: "विशेष हवन पैकेज", en: "Special Havan" },
     subtitle: { hi: "41, 51 व 108 औषधि विधान", en: "41, 51 & 108 Herb Rituals" },
     href: "/puja-havan#havan-packages",
@@ -225,6 +243,7 @@ export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
   },
   {
     id: "mandir",
+    label: { hi: "नलखेड़ा मंदिर दर्शन", en: "Nalkheda Mandir" },
     title: { hi: "नलखेड़ा मंदिर दर्शन", en: "Nalkheda Mandir" },
     subtitle: { hi: "पावन स्थल व परंपरा", en: "Sacred Site & Tradition" },
     href: "/mandir",
@@ -232,6 +251,7 @@ export const QUICK_STRIP_ITEMS: QuickStripItem[] = [
   },
   {
     id: "guidance",
+    label: { hi: "मुहूर्त व परामर्श", en: "Muhurat & Guidance" },
     title: { hi: "मुहूर्त व परामर्श", en: "Muhurat & Guidance" },
     subtitle: { hi: "कॉल या WhatsApp सहायता", en: "Call or WhatsApp Help" },
     href: "/contact",
@@ -252,6 +272,7 @@ export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
       en: "Traditional worship performed with sacred mantras and sankalp for peace and clarity.",
     },
     image: "/media/puja/puja-1.jpg",
+    featuredHome: true,
   },
   {
     id: "havan-yagya",
@@ -265,6 +286,7 @@ export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
       en: "Sacred fire rituals conducted with pure samagri and traditional Vedic chants.",
     },
     image: "/media/havan/havan-1.jpg",
+    featuredHome: true,
   },
   {
     id: "vishesh-anushthan",
@@ -278,6 +300,7 @@ export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
       en: "Customized Vedic path and rituals scheduled according to auspicious timing and sankalp.",
     },
     image: "/media/puja/puja-2.jpg",
+    featuredHome: true,
   },
   {
     id: "janmkundli-paramarsh",
@@ -294,6 +317,7 @@ export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
       en: "Traditional guidance regarding auspicious dates, ritual procedures, and temple visits.",
     },
     image: "/media/puja/puja-3.jpg",
+    featuredHome: true,
   },
 ];
 
@@ -631,34 +655,40 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "rev-1",
     name: { hi: "राजेश पाटीदार", en: "Rajesh Patidar" },
+    city: { hi: "इंदौर, म.प्र.", en: "Indore, M.P." },
     location: { hi: "इंदौर, म.प्र.", en: "Indore, M.P." },
     ritual: { hi: "विशेष हवन", en: "Vishesh Havan" },
     quote: {
       hi: "नलखेड़ा में पंडित पंकज शर्मा जी द्वारा कराया गया हवन अत्यंत शांत और शास्त्रोक्त रहा। हर विधि विस्तार से समझाई गई।",
       en: "The Havan conducted by Pandit Pankaj Sharma Ji at Nalkheda was peaceful, orderly, and clearly explained.",
     },
+    avatar: "/media/puja/puja-1.jpg",
     rating: 5,
   },
   {
     id: "rev-2",
     name: { hi: "सुनीता जोशी", en: "Sunita Joshi" },
+    city: { hi: "उज्जैन, म.प्र.", en: "Ujjain, M.P." },
     location: { hi: "उज्जैन, म.प्र.", en: "Ujjain, M.P." },
     ritual: { hi: "माँ बगलामुखी पूजा", en: "Maa Baglamukhi Puja" },
     quote: {
       hi: "बुकिंग से लेकर पूजा संपन्न होने तक पूरा मार्गदर्शन सहज और भरोसेमंद मिला। परिवार को मन की शांति मिली।",
       en: "From initial inquiry to ritual completion, the guidance was clear, respectful, and comforting for our family.",
     },
+    avatar: "/media/puja/puja-2.jpg",
     rating: 5,
   },
   {
     id: "rev-3",
     name: { hi: "अमित शर्मा", en: "Amit Sharma" },
+    city: { hi: "कोटा, राजस्थान", en: "Kota, Rajasthan" },
     location: { hi: "कोटा, राजस्थान", en: "Kota, Rajasthan" },
     ritual: { hi: "महाविशेष हवन (41 औषधीय)", en: "Mahavishesh Havan (41 Herbs)" },
     quote: {
       hi: "WhatsApp और कॉल पर समय व सामग्री की सही जानकारी मिली। अनुष्ठान पूर्ण श्रद्धा और समयबद्धता से हुआ।",
       en: "Timely guidance over call and WhatsApp made planning easy, and the ritual was conducted with devotion.",
     },
+    avatar: "/media/havan/havan-1.jpg",
     rating: 5,
   },
 ];
@@ -677,6 +707,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "mandir",
     type: "image",
     src: "/media/mandir/mandir-banner.jpg",
+    image: "/media/mandir/mandir-banner.jpg",
     title: { hi: "माँ बगलामुखी मंदिर परिसर", en: "Maa Baglamukhi Temple View" },
     caption: {
       hi: "नलखेड़ा स्थित पावन मंदिर प्रांगण का दृश्य।",
@@ -688,6 +719,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "puja",
     type: "image",
     src: "/media/puja/puja-1.jpg",
+    image: "/media/puja/puja-1.jpg",
     title: { hi: "वैदिक पूजा अनुष्ठान", en: "Vedic Puja Ritual" },
     caption: {
       hi: "संकल्प व मंत्रोच्चार के साथ पूजा विधि।",
@@ -699,6 +731,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "havan",
     type: "image",
     src: "/media/havan/havan-1.jpg",
+    image: "/media/havan/havan-1.jpg",
     title: { hi: "पवित्र हवन कुंड", en: "Sacred Havan Kund" },
     caption: {
       hi: "शुद्ध सामग्री व आहुतियों के साथ हवन।",
@@ -710,6 +743,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "havan",
     type: "image",
     src: "/media/havan/havan-2.jpg",
+    image: "/media/havan/havan-2.jpg",
     title: { hi: "विशेष यज्ञ विधान", en: "Special Yagya Ceremony" },
     caption: {
       hi: "सकारात्मक ऊर्जा व शांति हेतु अनुष्ठान।",
