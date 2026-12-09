@@ -1,30 +1,19 @@
-﻿import { LocalizedString } from "@/context/LanguageContext";
+﻿import type { LocalizedString } from "@/context/LanguageContext";
 
 export interface NavItem {
-  href: string;
   label: LocalizedString;
+  href: string;
 }
 
-export interface SankalpItem {
-  title: LocalizedString;
-}
-
-export interface PujaHavanServiceItem {
+export interface PujaHavanService {
   id: string;
   title: LocalizedString;
   subtitle: LocalizedString;
   description: LocalizedString;
   image: string;
-  featuredHome?: boolean;
 }
 
-export interface HavanTypeItem {
-  title: LocalizedString;
-  subtitle: LocalizedString;
-  image: string;
-}
-
-export interface HavanPackageItem {
+export interface HavanPackage {
   id: string;
   topTag: LocalizedString;
   badge?: LocalizedString;
@@ -35,12 +24,17 @@ export interface HavanPackageItem {
   durationLabel: LocalizedString;
   durationValue: LocalizedString;
   points: LocalizedString[];
-  ctaLabel: LocalizedString;
   wide?: boolean;
 }
 
-export interface ProcessStepItem {
-  step: string;
+export interface HavanTypeItem {
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  image: string;
+}
+
+export interface StepItem {
+  step: number;
   title: LocalizedString;
   description: LocalizedString;
 }
@@ -49,25 +43,16 @@ export interface BenefitItem {
   title: LocalizedString;
 }
 
-export interface GalleryPhotoItem {
+export type GalleryCategoryKey = "all" | "mandir" | "puja" | "havan" | "videos";
+
+export interface GalleryItem {
   id: string;
-  category: "mandir" | "puja" | "havan" | "special";
+  category: Exclude<GalleryCategoryKey, "all">;
+  type: "image" | "video";
+  src: string;
+  poster?: string;
   title: LocalizedString;
-  image: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  city: LocalizedString;
-  rating: number;
-  quote: LocalizedString;
-  avatar: string;
-}
-
-export interface FaqItem {
-  question: LocalizedString;
-  answer: LocalizedString;
+  caption: LocalizedString;
 }
 
 export const PANDIT_INFO = {
@@ -75,378 +60,239 @@ export const PANDIT_INFO = {
     hi: "पंडित पंकज शर्मा",
     en: "Pandit Pankaj Sharma",
   },
-  brandSubline: {
-    hi: "",
-    en: "",
-  },
-  baglamukhiMantra: {
-    hi: "॥ ॐ ह्लीं बगलामुखी सर्वदुष्टानां वाचं मुखं पदं स्तम्भय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा ॥",
-    en: "|| Om Hleem Baglamukhi Sarvadushtanam Vacham Mukham Padam Stambhaya Jihvam Keelaya Buddhim Vinashaya Hleem Om Swaha ||",
+  panditName: {
+    hi: "पंडित पंकज शर्मा जी",
+    en: "Pandit Pankaj Sharma Ji",
   },
   templeName: {
     hi: "माँ बगलामुखी मंदिर, नलखेड़ा",
     en: "Maa Baglamukhi Temple, Nalkheda",
   },
-  address: {
-    hi: "माँ बगलामुखी मंदिर, नलखेड़ा",
-    en: "Maa Baglamukhi Temple, Nalkheda",
-  },
-  fullAddress: {
+  locationLine: {
     hi: "माँ बगलामुखी मंदिर, नलखेड़ा, जिला आगर मालवा (म.प्र.)",
     en: "Maa Baglamukhi Temple, Nalkheda, Dist. Agar Malwa (M.P.)",
   },
   primaryPhone: "+919644182421",
-  secondaryPhone: "+919584885408",
-  displayPrimaryPhone: "+91 96441 82421",
-  displaySecondaryPhone: "+91 95848 85408",
-  email: "contact@panditji.in",
+  secondaryPhone: "+919644182421",
   whatsappNumber: "919644182421",
+  displayPrimaryPhone: "+91 96441 82421",
+  displayWhatsappNumber: "+91 96441 82421",
+  email: "contact@panditji.in",
   logoImage: "/logo.jpg",
-  panditPhoto: "/media/pandit/pandit-1.jpg",
-  panditSecondaryPhoto: "/media/pandit/pandit-2.jpg",
-  heroBannerImage: "/media/mandir/mandir-banner.jpg",
-  deityImage: "/media/services/mata-baglamukhi.jpg",
-  havanBannerImage: "/media/havan/havan-1.jpg",
-};
-
-export const UI_LABELS = {
-  jaiMataDi: {
-    hi: "॥ जय माँ बगलामुखी ॥",
-    en: "|| Jai Maa Baglamukhi ||",
-  },
-  mantraStrip: {
-    hi: "॥ जय माँ बगलामुखी ॥",
-    en: "|| Jai Maa Baglamukhi ||",
-  },
-  whatsappButton: {
-    hi: "WhatsApp",
-    en: "WhatsApp",
-  },
-  whatsappConnect: {
-    hi: "WhatsApp पर जुड़ें",
-    en: "Connect on WhatsApp",
-  },
-  callNow: {
-    hi: "कॉल करें",
-    en: "Call Now",
-  },
-  nav: {
-    home: { hi: "होम", en: "Home" },
-    about: { hi: "पंडित जी", en: "Pandit Ji" },
-    mandir: { hi: "मंदिर", en: "Mandir" },
-    pujaHavan: { hi: "पूजा एवं हवन", en: "Puja & Havan" },
-    gallery: { hi: "गैलरी", en: "Gallery" },
-    testimonials: { hi: "अनुभव", en: "Testimonials" },
-    contact: { hi: "संपर्क करें", en: "Contact" },
-  },
-  footerTagline: {
-    hi: "भक्ति, सेवा और विश्वास का प्रतीक",
-    en: "Symbol of Devotion, Service & Faith",
+  heroImage: "/media/mandir/mandir-banner.jpg",
+  baglamukhiMantra: {
+    hi: "॥ ॐ ह्लीं बगलामुखी सर्वदुष्टानां वाचं मुखं पदं स्तम्भय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा ॥",
+    en: "|| Om Hleem Baglamukhi Sarvadushtanam Vacham Mukham Padam Stambhaya Jihvam Keelaya Buddhim Vinashaya Hleem Om Swaha ||",
   },
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: UI_LABELS.nav.home },
-  { href: "/about", label: UI_LABELS.nav.about },
-  { href: "/mandir", label: UI_LABELS.nav.mandir },
-  { href: "/puja-havan", label: UI_LABELS.nav.pujaHavan },
-  { href: "/gallery", label: UI_LABELS.nav.gallery },
-  { href: "/testimonials", label: UI_LABELS.nav.testimonials },
-  { href: "/contact", label: UI_LABELS.nav.contact },
+  { label: { hi: "होम", en: "Home" }, href: "/" },
+  { label: { hi: "पंडित जी", en: "Pandit Ji" }, href: "/about" },
+  { label: { hi: "मंदिर", en: "Mandir" }, href: "/mandir" },
+  { label: { hi: "पूजा एवं हवन", en: "Puja & Havan" }, href: "/puja-havan" },
+  { label: { hi: "गैलरी", en: "Gallery" }, href: "/gallery" },
+  { label: { hi: "अनुभव", en: "Reviews" }, href: "/testimonials" },
+  { label: { hi: "संपर्क करें", en: "Contact" }, href: "/contact" },
 ];
 
-export const QUICK_STRIP_ITEMS: {
-  label: LocalizedString;
-  href: string;
-}[] = [
-  { label: { hi: "पूजा सेवाएं", en: "Puja Services" }, href: "/puja-havan#puja" },
-  {
-    label: { hi: "हवन यज्ञ", en: "Havan Yagya" },
-    href: "/puja-havan#havan-packages",
+export const UI_LABELS = {
+  whatsappButton: {
+    hi: "WhatsApp",
+    en: "WhatsApp",
   },
-  {
-    label: { hi: "विशेष अनुष्ठान", en: "Special Rituals" },
-    href: "/puja-havan#puja",
+  bookPujaCta: {
+    hi: "पूजा बुक करें →",
+    en: "Book Puja →",
   },
-  {
-    label: { hi: "जन्मकुंडली", en: "Kundli Analysis" },
-    href: "/puja-havan#puja",
+  knowMoreCta: {
+    hi: "हमारे बारे में जानें →",
+    en: "About Pandit Ji →",
   },
-  { label: { hi: "पूजा सामग्री", en: "Puja Samagri" }, href: "/puja-havan#puja" },
-  {
-    label: { hi: "आध्यात्मिक मार्गदर्शन", en: "Spiritual Guidance" },
-    href: "/contact",
+  callNow: {
+    hi: "अभी कॉल करें",
+    en: "Call Now",
   },
-];
+  whatsappConnect: {
+    hi: "WhatsApp पर जुड़ें",
+    en: "Chat on WhatsApp",
+  },
+  footerTagline: {
+    hi: "माँ बगलामुखी मंदिर, नलखेड़ा में वैदिक पूजा, हवन यज्ञ एवं धार्मिक मार्गदर्शन।",
+    en: "Vedic Puja, Havan rituals, and sacred temple guidance at Maa Baglamukhi Temple, Nalkheda.",
+  },
+  quickLinksTitle: {
+    hi: "त्वरित लिंक",
+    en: "Quick Links",
+  },
+  contactInfoTitle: {
+    hi: "संपर्क विवरण",
+    en: "Contact Information",
+  },
+};
 
-export const EIGHT_SANKALP: SankalpItem[] = [
-  { title: { hi: "सभी के लिए सुख-शांति", en: "Peace & Harmony for All" } },
-  {
-    title: {
-      hi: "धर्म और संस्कृति का संरक्षण",
-      en: "Preservation of Dharma & Culture",
-    },
-  },
-  {
-    title: { hi: "सत्य और सेवा का मार्ग", en: "Path of Truth & Service" },
-  },
-  {
-    title: { hi: "समाज में सद्भाव और प्रेम", en: "Goodwill & Love in Society" },
-  },
-  { title: { hi: "आध्यात्मिक जागरण", en: "Spiritual Awakening" } },
-  { title: { hi: "पर्यावरण संरक्षण", en: "Environmental Care" } },
-  {
-    title: {
-      hi: "सकारात्मक समाज निर्माण",
-      en: "Building a Positive Society",
-    },
-  },
-  {
-    title: {
-      hi: "माँ बगलामुखी की कृपा सब पर बनी रहे",
-      en: "Blessings of Maa Baglamukhi for All",
-    },
-  },
-];
-
-export const PUJA_HAVAN_SERVICES: PujaHavanServiceItem[] = [
+export const PUJA_HAVAN_SERVICES: PujaHavanService[] = [
   {
     id: "baglamukhi-puja",
-    title: { hi: "बगलामुखी पूजा", en: "Baglamukhi Puja" },
+    title: { hi: "माँ बगलामुखी पूजा", en: "Maa Baglamukhi Puja" },
     subtitle: {
-      hi: "शक्ति और विजय के लिए",
-      en: "For Strength & Clarity",
+      hi: "संकल्प, अभिषेक व विशेष पाठ",
+      en: "Sankalp, Abhishek & Sacred Recitation",
     },
     description: {
-      hi: "माँ बगलामुखी की आराधना एवं वैदिक विधि से विशेष पूजन अनुष्ठान।",
-      en: "Traditional Vedic puja dedicated to Maa Baglamukhi at Nalkheda.",
+      hi: "जीवन में शांति, सकारात्मक ऊर्जा एवं बाधा निवारण के संकल्प के साथ शास्त्रीय विधि से पूजा।",
+      en: "Traditional worship performed with sacred mantras and sankalp for peace and clarity.",
     },
-    image: "/media/services/mata-baglamukhi.jpg",
-    featuredHome: true,
+    image: "/media/puja/puja-1.jpg",
   },
   {
     id: "havan-yagya",
-    title: { hi: "हवन एवं यज्ञ", en: "Havan & Yagya" },
+    title: { hi: "हवन एवं यज्ञ अनुष्ठान", en: "Havan & Yagya Rituals" },
     subtitle: {
-      hi: "सकारात्मक ऊर्जा के लिए",
-      en: "For Sacred Harmony",
+      hi: "वैदिक मंत्रोच्चार व शुद्ध आहुति",
+      en: "Vedic Mantras & Pure Offerings",
     },
     description: {
-      hi: "संकल्प, मंत्रोच्चार एवं शुद्ध आहुतियों के साथ वैदिक हवन यज्ञ।",
-      en: "Sacred Vedic havan performed with sankalp, chanting, and offerings.",
+      hi: "वातावरण की शुद्धि, सुख-शांति और शुभ संकल्पों की पूर्ति के लिए वैदिक हवन अनुष्ठान।",
+      en: "Sacred fire rituals conducted with pure samagri and traditional Vedic chants.",
     },
     image: "/media/havan/havan-1.jpg",
-    featuredHome: true,
   },
   {
     id: "vishesh-anushthan",
-    title: { hi: "विशेष अनुष्ठान", en: "Special Anushthan" },
+    title: { hi: "विशेष अनुष्ठान व पाठ", en: "Special Anushthan & Path" },
     subtitle: {
-      hi: "विविध अनुष्ठानों के लिए",
-      en: "For Dedicated Sankalp",
+      hi: "निर्धारित दिवसों का विशेष विधान",
+      en: "Dedicated Multi-Part Rituals",
     },
     description: {
-      hi: "परिवार व संकल्प के अनुसार शास्त्रोक्त विशेष अनुष्ठान विधि।",
-      en: "Scriptural rituals arranged according to devotee sankalp.",
+      hi: "भक्तों की आवश्यकता और शुभ मुहूर्त के अनुसार विशेष वैदिक पाठ एवं अनुष्ठान।",
+      en: "Customized Vedic path and rituals scheduled according to auspicious timing and sankalp.",
     },
-    image: "/media/services/vishesh-anushthan.jpg",
-    featuredHome: true,
+    image: "/media/puja/puja-2.jpg",
   },
   {
-    id: "puja-samagri",
-    title: { hi: "पूजा सामग्री", en: "Puja Samagri" },
-    subtitle: {
-      hi: "शुद्ध और पवित्र सामग्री",
-      en: "Pure & Sacred Samagri",
-    },
-    description: {
-      hi: "पूजा व हवन के लिए आवश्यक पारंपरिक पूजन एवं हवन सामग्री मार्गदर्शन।",
-      en: "Guidance and arrangement of sacred puja and havan samagri.",
-    },
-    image: "/media/services/puja-samagri.jpg",
-    featuredHome: true,
-  },
-  {
-    id: "kundli-vishleshan",
-    title: { hi: "जन्मकुंडली विश्लेषण", en: "Kundli Analysis" },
-    subtitle: {
-      hi: "भविष्य मार्गदर्शन के लिए",
-      en: "For Guidance & Muhurat",
-    },
-    description: {
-      hi: "जन्मकुंडली अवलोकन, शुभ मुहूर्त व परंपरागत परामर्श।",
-      en: "Horoscope overview, muhurat guidance, and spiritual counsel.",
-    },
-    image: "/media/services/kundli-vishleshan.jpg",
-    featuredHome: true,
-  },
-  {
-    id: "sawa-lakh-mahamantra",
-    title: { hi: "सवा लाख महामंत्र साधना", en: "Sawa Lakh Mahamantra Sadhana" },
-    subtitle: {
-      hi: "आध्यात्मिक उन्नति और शांति के लिए",
-      en: "For Inner Peace & Focus",
-    },
-    description: {
-      hi: "नियमित जप एवं विधिवत हवन के साथ आध्यात्मिक साधना अनुष्ठान।",
-      en: "Dedicated mantra chanting paired with traditional havan.",
-    },
-    image: "/media/services/mahamantra-sadhna.jpg",
-  },
-  {
-    id: "ashtak-havan",
+    id: "janmkundli-paramarsh",
     title: {
-      hi: "माँ बगलामुखी अष्टक हवन",
-      en: "Maa Baglamukhi Ashtak Havan",
+      hi: "जन्मकुंडली एवं धार्मिक मार्गदर्शन",
+      en: "Kundli & Spiritual Guidance",
     },
     subtitle: {
-      hi: "सिद्धि, सुरक्षा और कष्ट निवारण हेतु",
-      en: "For Peace & Guidance",
+      hi: "परामर्श, शुभ मुहूर्त व विधि",
+      en: "Consultation, Muhurat & Guidance",
     },
     description: {
-      hi: "सकारात्मक ऊर्जा एवं संकल्प के लिए विशेष अष्टक हवन अनुष्ठान।",
-      en: "Focused Ashtak Havan ceremony following temple tradition.",
+      hi: "पूजा, हवन, व्रत व शुभ मुहूर्त से जुड़े विषयों पर शास्त्रीय परामर्श एवं मार्गदर्शन।",
+      en: "Traditional guidance regarding auspicious dates, ritual procedures, and temple visits.",
     },
-    image: "/media/services/ashtak-havan.jpg",
-  },
-  {
-    id: "rudraksha-ratna",
-    title: {
-      hi: "रुद्राक्ष एवं रत्न संग्रह",
-      en: "Rudraksha & Sacred Items",
-    },
-    subtitle: {
-      hi: "शक्ति, शांति और समृद्धि के लिए",
-      en: "For Traditional Guidance",
-    },
-    description: {
-      hi: "परंपरागत आध्यात्मिक मार्गदर्शन के अनुसार रुद्राक्ष व रत्न जानकारी।",
-      en: "Traditional guidance regarding Rudraksha and sacred items.",
-    },
-    image: "/media/services/rudraksha-ratna.jpg",
+    image: "/media/puja/puja-3.jpg",
   },
 ];
 
-export const HAVAN_PACKAGES: HavanPackageItem[] = [
+export const HAVAN_PACKAGES: HavanPackage[] = [
   {
     id: "samanya-havan",
     topTag: { hi: "शांति एवं शुभ आरंभ", en: "Peace & Auspicious Start" },
     title: { hi: "सामान्य हवन", en: "Samanya Havan" },
     subtitle: {
       hi: "सुख-शांति, सकारात्मक ऊर्जा एवं माँ की कृपा हेतु",
-      en: "For peace, positive energy & blessings of Maa",
+      en: "For household peace, positivity, and divine blessings",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
     dakshinaValue: { hi: "₹2,850", en: "₹2,850" },
-    durationLabel: { hi: "अनुमानित समय", en: "Estimated Duration" },
+    durationLabel: { hi: "अनुमानित समय", en: "Estimated Time" },
     durationValue: { hi: "लगभग 1 घंटा", en: "Approx. 1 Hour" },
     points: [
       {
-        hi: "कुल हवन दक्षिणा ₹2,850 (संकल्प एवं सामान्य हवन सहित)",
-        en: "Total Havan Dakshina ₹2,850 (including sankalp & samanya havan)",
+        hi: "संकल्प, गणेश-मातृका पूजन एवं वैदिक हवन आहुतियां",
+        en: "Sankalp, initial puja, and sacred Vedic Havan offerings",
       },
       {
-        hi: "वैदिक मंत्रोच्चार के साथ विधिवत पूजन व आहुति",
-        en: "Traditional puja & offerings with Vedic mantra chanting",
+        hi: "पूजा व हवन की आवश्यक सामग्री सम्मिलित",
+        en: "Standard Puja and Havan samagri included",
       },
     ],
-    ctaLabel: {
-      hi: "सामान्य हवन — अभी बुक करें",
-      en: "Samanya Havan — Book Now",
-    },
   },
   {
     id: "vishesh-havan",
-    topTag: { hi: "कष्ट व बाधा निवारण", en: "Relief from Obstacles" },
+    topTag: { hi: "कष्ट व बाधा निवारण", en: "Obstacle & Stress Relief" },
     title: { hi: "विशेष हवन", en: "Vishesh Havan" },
     subtitle: {
       hi: "कार्य सिद्धि, उन्नति एवं बाधा निवारण हेतु",
-      en: "For success, progress & obstacle removal",
+      en: "For progress, harmony, and overcoming obstacles",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
     dakshinaValue: { hi: "₹5,600", en: "₹5,600" },
-    durationLabel: { hi: "अनुमानित समय", en: "Estimated Duration" },
+    durationLabel: { hi: "अनुमानित समय", en: "Estimated Time" },
     durationValue: { hi: "लगभग 1.5 घंटे", en: "Approx. 1.5 Hours" },
     points: [
       {
-        hi: "कुल हवन दक्षिणा ₹5,600 (विशेष संकल्प एवं हवन सहित)",
-        en: "Total Havan Dakshina ₹5,600 (including special sankalp & havan)",
+        hi: "विस्तृत संकल्प, मंत्र जाप एवं विशेष हवन विधि",
+        en: "Detailed sankalp, mantra chanting, and expanded Havan ritual",
       },
       {
-        hi: "शास्त्रानुसार आहुति एवं वैदिक पूजन",
-        en: "Scriptural offerings & traditional Vedic puja",
+        hi: "आवश्यक पूजन व हवन सामग्री सहित संपन्न",
+        en: "Includes required ritual samagri",
       },
     ],
-    ctaLabel: {
-      hi: "विशेष हवन — अभी बुक करें",
-      en: "Vishesh Havan — Book Now",
-    },
   },
   {
-    id: "mahavishesh-41-aushdhi-havan",
-    topTag: { hi: "41 औषधीय विशेष", en: "41 Medicinal Herbs Special" },
+    id: "mahavishesh-41",
+    topTag: { hi: "41 औषधीय विशेष", en: "With 41 Herbs" },
     badge: { hi: "विशेष अनुशंसित", en: "Recommended" },
     title: {
       hi: "महाविशेष हवन (41 औषधीय हवन)",
-      en: "Mahavishesh Havan (41 Medicinal Herbs)",
+      en: "Mahavishesh Havan (41 Herbs)",
     },
     subtitle: {
       hi: "2 घंटे का 41 औषधीय महाविशेष हवन",
-      en: "2-hour Mahavishesh Havan with 41 sacred herbs",
+      en: "2-hour sacred Havan with 41 traditional herbs",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
     dakshinaValue: { hi: "₹11,700", en: "₹11,700" },
-    durationLabel: { hi: "अनुमानित समय", en: "Estimated Duration" },
-    durationValue: { hi: "2 घंटे का विशेष हवन", en: "2-Hour Special Havan" },
+    durationLabel: { hi: "अनुमानित समय", en: "Estimated Time" },
+    durationValue: { hi: "2 घंटे का विशेष हवन", en: "Approx. 2 Hours" },
     points: [
       {
-        hi: "2 घंटे 41 औषधीय महाविशेष हवन — कुल दक्षिणा ₹11,700",
-        en: "2-hour 41-herb Mahavishesh Havan — Total Dakshina ₹11,700",
+        hi: "41 विशेष औषधियों एवं शुद्ध सामग्री के साथ आहुति",
+        en: "Performed with 41 selected herbs and pure offerings",
       },
       {
-        hi: "सर्वकल्याण, ऐश्वर्य एवं विशेष कृपा हेतु",
-        en: "For overall welfare, prosperity & divine grace",
+        hi: "संकल्प, पाठ एवं पूर्ण हवन विधि सम्मिलित",
+        en: "Complete sankalp, recitation, and Havan ceremony",
       },
     ],
-    ctaLabel: {
-      hi: "महाविशेष हवन (41 औषधीय) — अभी बुक करें",
-      en: "Mahavishesh Havan (41 Herbs) — Book Now",
-    },
   },
   {
-    id: "lal-mirch-tantrokta-havan",
-    topTag: {
-      hi: "51 जड़ी-बूटी • विशेष तांत्रोक्त हवन",
-      en: "51 Herbs • Special Tantrokta Havan",
-    },
+    id: "lal-mirch-tantrokt",
+    topTag: { hi: "51 जड़ी-बूटी • विशेष हवन", en: "51 Herbs • Special Havan" },
     badge: { hi: "विशेष अनुशंसित", en: "Recommended" },
-    title: { hi: "लाल मिर्च तांत्रोक्त हवन", en: "Lal Mirch Tantrokta Havan" },
+    title: {
+      hi: "लाल मिर्च तांत्रोक्त हवन",
+      en: "Lal Mirch Havan",
+    },
     subtitle: {
-      hi: "51 जड़ी-बूटी एवं सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
-      en: "Special Tantrokta Havan with 51 herbs & samanya havan",
+      hi: "51 जड़ी-बूटी एवं सामान्य हवन सहित विशेष हवन",
+      en: "Special Havan with 51 herbs and traditional offerings",
     },
     dakshinaLabel: { hi: "कुल हवन दक्षिणा", en: "Total Havan Dakshina" },
     dakshinaValue: { hi: "₹11,700", en: "₹11,700" },
-    durationLabel: { hi: "अनुमानित समय", en: "Estimated Duration" },
+    durationLabel: { hi: "अनुमानित समय", en: "Estimated Time" },
     durationValue: { hi: "लगभग 2 घंटे", en: "Approx. 2 Hours" },
     points: [
       {
-        hi: "51 जड़ी-बूटी व सामान्य हवन सहित विशेष लाल मिर्च तांत्रोक्त हवन",
-        en: "Special Lal Mirch Tantrokta Havan with 51 herbs & samanya havan",
+        hi: "51 जड़ी-बूटियों एवं निर्दिष्ट सामग्री के साथ विधान",
+        en: "Conducted with 51 traditional herbs and prescribed items",
       },
       {
-        hi: "कुल हवन दक्षिणा ₹11,700",
-        en: "Total Havan Dakshina ₹11,700",
+        hi: "परामर्श एवं संकल्प के अनुसार पूर्ण विधि",
+        en: "Full ritual guidance as per sankalp and consultation",
       },
     ],
-    ctaLabel: {
-      hi: "लाल मिर्च तांत्रोक्त हवन — अभी बुक करें",
-      en: "Lal Mirch Tantrokta Havan — Book Now",
-    },
   },
   {
-    id: "lalita-tripurasundari-mahavishesh-havan",
-    topTag: { hi: "108 जड़ी-बूटी युक्त", en: "With 108 Sacred Herbs" },
+    id: "lalita-mahavishesh",
+    topTag: { hi: "108 जड़ी-बूटी युक्त", en: "With 108 Herbs" },
     badge: { hi: "महाविशेष अनुष्ठान", en: "Grand Ritual" },
     title: {
       hi: "ललिता त्रिपुरसुंदरी महाविशेष हवन",
@@ -456,109 +302,78 @@ export const HAVAN_PACKAGES: HavanPackageItem[] = [
       hi: "108 जड़ी-बूटी के साथ वैदिक महाविशेष हवन",
       en: "Vedic Mahavishesh Havan with 108 sacred herbs",
     },
-    dakshinaLabel: { hi: "दक्षिणा एवं विधि", en: "Dakshina & Vidhi" },
-    dakshinaValue: { hi: "कॉल पर जानकारी लें", en: "Inquire on Call" },
-    durationLabel: { hi: "अनुमानित समय", en: "Estimated Duration" },
-    durationValue: { hi: "2 घंटा / ढाई घंटे", en: "2 to 2.5 Hours" },
+    dakshinaLabel: { hi: "दक्षिणा एवं विधि", en: "Dakshina & Details" },
+    dakshinaValue: { hi: "कॉल पर जानकारी लें", en: "Enquire on Call" },
+    durationLabel: { hi: "अनुमानित समय", en: "Estimated Time" },
+    durationValue: { hi: "2 घंटा / ढाई घंटे", en: "2 Hours / 2.5 Hours" },
     points: [
       {
-        hi: "108 जड़ी-बूटी के साथ वैदिक विधि से सम्पन्न",
-        en: "Performed with Vedic vidhi along with 108 herbs",
+        hi: "108 जड़ी-बूटियों के साथ विस्तृत वैदिक महाविशेष हवन",
+        en: "Performed traditionally with 108 sacred herbs",
       },
       {
-        hi: "अवधि: 2 घंटा / ढाई घंटे — अन्य हवन से अंतर व विधि जानने हेतु कॉल पर बात करें",
-        en: "Duration: 2 to 2.5 hours — speak on call for vidhi & details",
+        hi: "अवधि: 2 से 2.5 घंटे — संपूर्ण विधि व विवरण हेतु कॉल करें",
+        en: "Duration: 2 to 2.5 Hours — Call to understand full ritual details",
       },
     ],
-    ctaLabel: {
-      hi: "ललिता त्रिपुरसुंदरी महाविशेष हवन — परामर्श लें",
-      en: "Lalita Tripurasundari Mahavishesh Havan — Inquire",
-    },
     wide: true,
   },
 ];
 
 export const HAVAN_TYPES: HavanTypeItem[] = [
   {
-    title: { hi: "सामान्य हवन", en: "Samanya Havan" },
-    subtitle: { hi: "शांति व संकल्प", en: "Peace & Sankalp" },
-    image: "/media/services/mata-baglamukhi.jpg",
-  },
-  {
-    title: { hi: "महामृत्युंजय हवन", en: "Mahamrityunjaya Havan" },
-    subtitle: { hi: "आरोग्य व रक्षा", en: "Grace & Well-being" },
-    image: "/media/services/vishesh-anushthan.jpg",
-  },
-  {
-    title: { hi: "नवग्रह हवन", en: "Navagraha Havan" },
-    subtitle: { hi: "ग्रह संतुलन", en: "Planetary Harmony" },
-    image: "/media/services/puja-samagri.jpg",
-  },
-  {
     title: { hi: "शांति हवन", en: "Shanti Havan" },
-    subtitle: { hi: "सुख व स्थिरता", en: "Calm & Stability" },
-    image: "/media/mandir/mandir-1.jpg",
+    subtitle: { hi: "सुख व शांति हेतु", en: "Peace & Harmony" },
+    image: "/media/havan/havan-1.jpg",
+  },
+  {
+    title: { hi: "नवग्रह हवन", en: "Navgraha Havan" },
+    subtitle: { hi: "ग्रह संतुलन हेतु", en: "Planetary Balance" },
+    image: "/media/havan/havan-2.jpg",
+  },
+  {
+    title: { hi: "विशेष अनुष्ठान हवन", en: "Special Anushthan" },
+    subtitle: { hi: "संकल्प पूर्ति हेतु", en: "Dedicated Sankalp" },
+    image: "/media/havan/havan-3.jpg",
+  },
+  {
+    title: { hi: "महायज्ञ हवन", en: "Mahayagya Havan" },
+    subtitle: { hi: "सामूहिक व विशेष", en: "Grand Ceremony" },
+    image: "/media/havan/havan-4.jpg",
   },
 ];
 
-export const HAVAN_PROCESS_STEPS: ProcessStepItem[] = [
+export const HAVAN_PROCESS_STEPS: StepItem[] = [
   {
-    step: "1",
-    title: { hi: "संकल्प", en: "Sankalp" },
+    step: 1,
+    title: { hi: "संकल्प एवं पूजन", en: "Sankalp & Puja" },
     description: {
-      hi: "पूजा का संकल्प लेकर उद्देश्य निर्धारित किया जाता है।",
-      en: "Setting the spiritual intention and sankalp for the ritual.",
+      hi: "भक्त के नाम, गोत्र व संकल्प के साथ विधिपूर्वक पूजन प्रारंभ होता है।",
+      en: "Ritual begins with devotee's name, gotra, and sacred sankalp.",
     },
   },
   {
-    step: "2",
-    title: { hi: "मंत्रोच्चार एवं आहुति", en: "Chanting & Ahuti" },
+    step: 2,
+    title: { hi: "अग्नि प्रज्वलन", en: "Sacred Fire Ignition" },
     description: {
-      hi: "वैदिक मंत्रों के साथ अग्नि में आहुति दी जाती है।",
-      en: "Offering sacred samagri with Vedic chanting.",
+      hi: "वैदिक मंत्रों के उच्चारण के साथ हवन कुंड में अग्नि प्रज्वलित की जाती है।",
+      en: "Sacred fire is kindled in the Havan kund with Vedic chants.",
     },
   },
   {
-    step: "3",
-    title: { hi: "पूर्णाहुति", en: "Purnahuti" },
+    step: 3,
+    title: { hi: "मंत्रोच्चार एवं आहुति", en: "Mantras & Offerings" },
     description: {
-      hi: "अंत में पूर्णाहुति देकर हवन का समापन होता है।",
-      en: "Concluding the havan with traditional Purnahuti.",
+      hi: "घी, समिधा, जड़ी-बूटी व शुद्ध सामग्री से मंत्रपूर्वक आहुतियां दी जाती हैं।",
+      en: "Offerings of ghee, herbs, and pure samagri are made with mantras.",
     },
   },
   {
-    step: "4",
-    title: { hi: "प्रसाद वितरण", en: "Prasad Distribution" },
+    step: 4,
+    title: { hi: "पूर्णाहुति एवं आशीर्वाद", en: "Purnahuti & Blessings" },
     description: {
-      hi: "सभी भक्तों में प्रसाद वितरित किया जाता है।",
-      en: "Sharing sacred prasad with devotees.",
-    },
-  },
-];
-
-export const BOOKING_STEPS: ProcessStepItem[] = [
-  {
-    step: "1",
-    title: { hi: "सेवा का चयन करें", en: "Select Service" },
-    description: {
-      hi: "अपनी पसंद की पूजा या हवन सेवा चुनें",
-      en: "Choose your desired Puja or Havan",
-    },
-  },
-  {
-    step: "2",
-    title: { hi: "हमसे संपर्क करें", en: "Contact Us" },
-    description: {
-      hi: "Call / WhatsApp के माध्यम से",
-      en: "Reach out via Call or WhatsApp",
-    },
-  },
-  {
-    step: "3",
-    title: { hi: "पूजा की पुष्टि करें", en: "Confirm Ritual" },
-    description: {
-      hi: "और शुभ मुहूर्त में पूजा कराएं",
-      en: "Proceed on the auspicious muhurat",
+      hi: "पूर्णाहुति, आरती एवं शांति पाठ के साथ अनुष्ठान का समापन होता है।",
+      en: "Concludes with Purnahuti, Aarti, Shanti Path, and blessings.",
     },
   },
 ];
@@ -566,241 +381,126 @@ export const BOOKING_STEPS: ProcessStepItem[] = [
 export const HAVAN_BENEFITS: BenefitItem[] = [
   {
     title: {
-      hi: "वातावरण की शुद्धि और सकारात्मक ऊर्जा",
-      en: "Purification of surroundings and positive energy",
+      hi: "मन व वातावरण में शांति और सकारात्मक ऊर्जा का संचार",
+      en: "Brings mental calm and positive energy to surroundings",
     },
   },
   {
     title: {
-      hi: "बाधा, दोष और नकारात्मकता से शांति",
-      en: "Relief from obstacles and negativity",
+      hi: "परिवार में सद्भाव, एकता एवं शुभ संस्कारों की वृद्धि",
+      en: "Encourages harmony, unity, and devotional values",
     },
   },
   {
     title: {
-      hi: "मानसिक शांति और एकाग्रता में वृद्धि",
-      en: "Greater mental peace and focus",
+      hi: "शास्त्रोक्त विधि से संकल्प व आस्था को सुदृढ़ आधार",
+      en: "Supports sincere sankalp through traditional Vedic practice",
     },
   },
   {
     title: {
-      hi: "गृह शांति, सद्भाव और सुख-समृद्धि",
-      en: "Household peace, harmony, and prosperity",
+      hi: "माँ बगलामुखी मंदिर, नलखेड़ा की पावन परंपरा का अनुभव",
+      en: "Experience the sacred tradition of Maa Baglamukhi Temple, Nalkheda",
+    },
+  },
+];
+
+export const BOOKING_STEPS: StepItem[] = [
+  {
+    step: 1,
+    title: { hi: "पूजा या हवन चुनें", en: "Select Puja or Havan" },
+    description: {
+      hi: "अपनी आवश्यकता व संकल्प के अनुसार सेवा या हवन पैकेज चुनें।",
+      en: "Choose the ritual or Havan package matching your sankalp.",
     },
   },
   {
-    title: {
-      hi: "आध्यात्मिक संतुलन और मंगलकामना",
-      en: "Spiritual balance and auspicious blessings",
+    step: 2,
+    title: { hi: "कॉल या WhatsApp पर बात करें", en: "Call or Message on WhatsApp" },
+    description: {
+      hi: "तिथि, समय, सामग्री व संकल्प की जानकारी के लिए संपर्क करें।",
+      en: "Connect to confirm date, time, samagri, and sankalp details.",
+    },
+  },
+  {
+    step: 3,
+    title: { hi: "संकल्प एवं अनुष्ठान संपन्न", en: "Confirm & Perform Ritual" },
+    description: {
+      hi: "निर्धारित समय पर शास्त्रीय विधि से पूजा या हवन संपन्न कराया जाता है।",
+      en: "Ritual is performed as scheduled following Vedic tradition.",
     },
   },
 ];
 
 export const WHY_CHOOSE_ITEMS: BenefitItem[] = [
-  { title: { hi: "अनुभवी पंडित जी द्वारा विधि-विधान", en: "Experienced Vedic Guidance" } },
-  { title: { hi: "प्राचीन एवं सिद्ध मंदिर परिसर", en: "Sacred Temple Tradition" } },
-  { title: { hi: "संपूर्ण श्रद्धा और समर्पण भावना", en: "Sincere Devotion & Care" } },
-  { title: { hi: "सुलभ एवं सरल बुकिंग प्रक्रिया", en: "Simple & Clear Inquiry" } },
-  { title: { hi: "सभी के लिए समर्पित सेवा", en: "Dedicated Service for All" } },
-];
-
-export const PANDIT_QUALITIES: BenefitItem[] = [
-  { title: { hi: "वैदिक ज्ञान में निपुणता", en: "Vedic Knowledge" } },
-  { title: { hi: "भक्तों के प्रति समर्पण भाव", en: "Devotion to Devotees" } },
-  { title: { hi: "शास्त्रों अनुसार सटीक मार्गदर्शन", en: "Scriptural Guidance" } },
-  { title: { hi: "सकारात्मक ऊर्जा का संचार", en: "Positive Spiritual Energy" } },
-  { title: { hi: "सदैव सेवा के लिए तत्पर", en: "Always Ready to Serve" } },
-];
-
-export const PANDIT_EDUCATION_LIST: BenefitItem[] = [
-  { title: { hi: "वैदिक शास्त्रों में गहन ज्ञान", en: "Deep study of Vedic traditions" } },
-  { title: { hi: "कई वर्षों का धार्मिक अनुभव", en: "Years of ritual & temple experience" } },
-  { title: { hi: "हवन एवं पूजा अनुष्ठान के विशेषज्ञ", en: "Experienced in Havan & Puja rituals" } },
-  { title: { hi: "जन्मकुंडली विश्लेषण में निपुण", en: "Guidance in Kundli & Muhurat" } },
-  { title: { hi: "भक्ति एवं सेवा में समर्पित जीवन", en: "Life dedicated to devotion & service" } },
-];
-
-export const TRUST_PILLARS: BenefitItem[] = [
-  { title: { hi: "सच्ची आस्था और पारदर्शिता", en: "Sincere Faith & Clarity" } },
-  { title: { hi: "अनुभव और विशेषज्ञता", en: "Experience & Expertise" } },
-  { title: { hi: "व्यक्तिगत मार्गदर्शन और सहयोग", en: "Personal Guidance & Support" } },
-  { title: { hi: "प्राचीन परंपरा का निर्वाह", en: "Upholding Ancient Tradition" } },
-  { title: { hi: "भक्तों की संतुष्टि ही हमारी पहचान", en: "Devotee Satisfaction First" } },
-];
-
-export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
-    id: "g-mandir-banner",
+    title: { hi: "वैदिक एवं शास्त्रीय विधि", en: "Traditional Vedic Method" },
+  },
+  {
+    title: { hi: "नलखेड़ा मंदिर की पावन परंपरा", en: "Nalkheda Temple Heritage" },
+  },
+  {
+    title: { hi: "शुद्ध सामग्री व स्पष्ट मार्गदर्शन", en: "Pure Samagri & Clear Guidance" },
+  },
+  {
+    title: { hi: "त्वरित कॉल व WhatsApp सहायता", en: "Prompt Call & WhatsApp Support" },
+  },
+  {
+    title: { hi: "भक्तों के प्रति समर्पित सेवा", en: "Devoted Service to Devotees" },
+  },
+];
+
+export const GALLERY_TABS: { key: GalleryCategoryKey; label: LocalizedString }[] = [
+  { key: "all", label: { hi: "सभी", en: "All" } },
+  { key: "mandir", label: { hi: "मंदिर दृश्य", en: "Mandir" } },
+  { key: "puja", label: { hi: "पूजा", en: "Puja" } },
+  { key: "havan", label: { hi: "हवन", en: "Havan" } },
+  { key: "videos", label: { hi: "वीडियो", en: "Videos" } },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "mandir-1",
     category: "mandir",
-    title: {
-      hi: "माँ बगलामुखी मंदिर मुख्य दर्शन",
-      en: "Maa Baglamukhi Temple Main View",
+    type: "image",
+    src: "/media/mandir/mandir-banner.jpg",
+    title: { hi: "माँ बगलामुखी मंदिर परिसर", en: "Maa Baglamukhi Temple View" },
+    caption: {
+      hi: "नलखेड़ा स्थित पावन मंदिर प्रांगण का दृश्य।",
+      en: "Sacred temple premises view at Nalkheda.",
     },
-    image: "/media/mandir/mandir-banner.jpg",
   },
   {
-    id: "g-mandir-1",
-    category: "mandir",
-    title: {
-      hi: "माँ बगलामुखी मंदिर परिसर",
-      en: "Maa Baglamukhi Temple Courtyard",
-    },
-    image: "/media/mandir/mandir-1.jpg",
-  },
-  {
-    id: "g-mandir-2",
-    category: "mandir",
-    title: { hi: "नलखेड़ा मंदिर शिखर दर्शन", en: "Nalkheda Temple Shikhar" },
-    image: "/media/mandir/mandir-2.jpg",
-  },
-  {
-    id: "g-mandir-3",
-    category: "mandir",
-    title: { hi: "मंदिर प्रांगण एवं दृश्य", en: "Temple Campus View" },
-    image: "/media/mandir/mandir-3.jpg",
-  },
-  {
-    id: "g-1",
-    category: "special",
-    title: { hi: "पंडित जी एवं श्रद्धालु सम्मान", en: "Pandit Ji & Devotees" },
-    image: "/media/gallery/gallery-1.jpg",
-  },
-  {
-    id: "g-2",
+    id: "puja-1",
     category: "puja",
-    title: { hi: "वैदिक पूजन एवं संकल्प", en: "Vedic Puja & Sankalp" },
-    image: "/media/gallery/gallery-2.jpg",
+    type: "image",
+    src: "/media/puja/puja-1.jpg",
+    title: { hi: "वैदिक पूजा अनुष्ठान", en: "Vedic Puja Ritual" },
+    caption: {
+      hi: "संकल्प व मंत्रोच्चार के साथ पूजा विधि।",
+      en: "Traditional worship with sankalp and mantras.",
+    },
   },
   {
-    id: "g-3",
-    category: "special",
-    title: { hi: "आध्यात्मिक आशीर्वाद एवं भेंट", en: "Spiritual Blessings" },
-    image: "/media/gallery/gallery-3.jpg",
-  },
-  {
-    id: "g-4",
+    id: "havan-1",
     category: "havan",
-    title: { hi: "हवन कुंड एवं पूजन सामग्री", en: "Havan Kund & Samagri" },
-    image: "/media/gallery/gallery-4.jpg",
+    type: "image",
+    src: "/media/havan/havan-1.jpg",
+    title: { hi: "पवित्र हवन कुंड", en: "Sacred Havan Kund" },
+    caption: {
+      hi: "शुद्ध सामग्री व आहुतियों के साथ हवन।",
+      en: "Havan performed with pure offerings.",
+    },
   },
   {
-    id: "g-5",
+    id: "havan-2",
     category: "havan",
-    title: { hi: "वैदिक हवन अनुष्ठान", en: "Vedic Havan Ceremony" },
-    image: "/media/gallery/gallery-5.jpg",
-  },
-  {
-    id: "g-6",
-    category: "havan",
-    title: { hi: "विशेष यज्ञ एवं आहुति", en: "Special Yagya & Offerings" },
-    image: "/media/gallery/gallery-6.jpg",
-  },
-  {
-    id: "g-7",
-    category: "puja",
-    title: { hi: "पूजा एवं दर्शन क्षण", en: "Puja & Darshan Moments" },
-    image: "/media/services/mata-baglamukhi.jpg",
-  },
-  {
-    id: "g-8",
-    category: "puja",
-    title: { hi: "हवन सामग्री एवं मंडप व्यवस्था", en: "Havan Samagri & Mandap" },
-    image: "/media/services/puja-samagri.jpg",
-  },
-];
-
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
-  {
-    id: "t1",
-    name: "Amit Sharma",
-    city: { hi: "कोटा", en: "Kota" },
-    rating: 5,
-    quote: {
-      hi: "माँ बगलामुखी मंदिर में पूजा कराना एक अद्भुत अनुभव रहा। पंडित जी की सेवा और मार्गदर्शन बहुत ही श्रेष्ठ है।",
-      en: "Having puja performed at Maa Baglamukhi Temple was a deeply fulfilling experience with clear guidance.",
-    },
-    avatar: "/media/testimonials/devotee-1.jpg",
-  },
-  {
-    id: "t2",
-    name: "Priya Meena",
-    city: { hi: "नलखेड़ा", en: "Nalkheda" },
-    rating: 5,
-    quote: {
-      hi: "हवन के दौरान जो शांति और सकारात्मक ऊर्जा मिली, वह अविस्मरणीय है। धन्यवाद पंडित जी।",
-      en: "The calm and positive atmosphere during the havan was memorable. Grateful to Pandit Ji.",
-    },
-    avatar: "/media/testimonials/devotee-2.jpg",
-  },
-  {
-    id: "t3",
-    name: "Rahul Verma",
-    city: { hi: "उज्जैन", en: "Ujjain" },
-    rating: 5,
-    quote: {
-      hi: "पूजा बुकिंग से लेकर पूरी प्रक्रिया तक सब कुछ बहुत व्यवस्थित और सरल है। जरूर सभी को यहाँ आना चाहिए।",
-      en: "From initial inquiry to the ritual itself, everything was well-organized and easy to follow.",
-    },
-    avatar: "/media/testimonials/devotee-3.jpg",
-  },
-  {
-    id: "t4",
-    name: "Neha Joshi",
-    city: { hi: "इंदौर", en: "Indore" },
-    rating: 5,
-    quote: {
-      hi: "बगलामुखी पूजा के बाद से जीवन में सकारात्मक बदलाव महसूस हुआ है। पंडित जी का आभार।",
-      en: "Felt renewed calm and clarity after the Baglamukhi puja. Heartfelt thanks to Pandit Ji.",
-    },
-    avatar: "/media/testimonials/devotee-4.jpg",
-  },
-  {
-    id: "t5",
-    name: "Sandeep Patidar",
-    city: { hi: "देवास", en: "Dewas" },
-    rating: 5,
-    quote: {
-      hi: "बहुत ही अनुभवी और विद्वान पंडित जी हैं। उनकी पूजा से मन को शांति और आस्था मिलती है।",
-      en: "Very experienced and dedicated guidance; the ritual brought peace and reassurance.",
-    },
-    avatar: "/media/testimonials/devotee-5.jpg",
-  },
-  {
-    id: "t6",
-    name: "Ritu Sharma",
-    city: { hi: "भोपाल", en: "Bhopal" },
-    rating: 5,
-    quote: {
-      hi: "मंदिर का वातावरण और पंडित जी की सकारात्मक ऊर्जा, दोनों ही अद्भुत हैं। धन्यवाद।",
-      en: "Both the temple atmosphere and the guidance of Pandit Ji were deeply uplifting.",
-    },
-    avatar: "/media/testimonials/devotee-6.jpg",
-  },
-];
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: { hi: "पूजा बुकिंग कैसे करें?", en: "How to book a Puja or Havan?" },
-    answer: {
-      hi: "आप WhatsApp या कॉल के माध्यम से अपनी तिथि, समय और पूजा/हवन का संकल्प साझा करके जानकारी व बुकिंग कर सकते हैं।",
-      en: "You can reach out via WhatsApp or phone call to share your preferred dates, sankalp, and ritual details.",
-    },
-  },
-  {
-    question: {
-      hi: "हवन के लिए क्या सामग्री चाहिए?",
-      en: "What samagri is needed for Havan?",
-    },
-    answer: {
-      hi: "हवन एवं पूजा के अनुसार आवश्यक सामग्री, घी व पूजन वस्तुओं की व्यवस्था के बारे में पहले ही स्पष्ट मार्गदर्शन दे दिया जाता है।",
-      en: "Guidance on required samagri, offerings, and arrangements is shared clearly in advance.",
-    },
-  },
-  {
-    question: { hi: "पूजा का समय क्या है?", en: "What are the timings for Puja?" },
-    answer: {
-      hi: "पूजा एवं हवन का समय शुभ मुहूर्त, संकल्प के प्रकार और उपलब्धता के अनुसार निर्धारित किया जाता है।",
-      en: "Timings are coordinated based on muhurat, sankalp type, and schedule availability.",
+    type: "image",
+    src: "/media/havan/havan-2.jpg",
+    title: { hi: "विशेष यज्ञ विधान", en: "Special Yagya Ceremony" },
+    caption: {
+      hi: "सकारात्मक ऊर्जा व शांति हेतु अनुष्ठान।",
+      en: "Ceremony for harmony and positivity.",
     },
   },
 ];
