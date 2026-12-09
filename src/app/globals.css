@@ -1,0 +1,43 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-hindi: var(--font-hindi), system-ui, sans-serif;
+
+  --color-temple-bg: #FFF9EC;
+  --color-temple-surface: #FFF2D6;
+  --color-temple-card: #FFFEFA;
+  --color-temple-maroon: #7A1C12;
+  --color-temple-saffron: #F59E0B;
+  --color-temple-saffron-dark: #C2410C;
+  --color-temple-gold: #EAB308;
+  --color-temple-border: #F2D28B;
+  --color-temple-text: #2B1408;
+  --color-temple-whatsapp: #16A34A;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@keyframes mantraMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mantra-marquee {
+  display: inline-flex;
+  width: max-content;
+  animation: mantraMarquee 24s linear infinite;
+}
+
+.animate-mantra-marquee:hover {
+  animation-play-state: paused;
+}
