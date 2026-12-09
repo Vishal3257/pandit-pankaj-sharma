@@ -98,7 +98,10 @@ export default function PujaHavanPage() {
         </section>
 
         {/* Part 1: Puja & Havan Services Grid */}
-        <section id="puja" className="border-b border-amber-200 bg-temple-bg py-10 sm:py-12">
+        <section
+          id="puja"
+          className="border-b border-amber-200 bg-temple-bg py-10 sm:py-12"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <SectionHeading
               title={{
@@ -144,7 +147,9 @@ export default function PujaHavanPage() {
                       onClick={() => openWithService(t(item.title))}
                       className="inline-flex min-h-[40px] w-full items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white transition hover:from-amber-600 hover:to-orange-700"
                     >
-                      <span>{t({ hi: "बुक / परामर्श करें →", en: "Inquire / Book →" })}</span>
+                      <span>
+                        {t({ hi: "परामर्श / बुक करें →", en: "Consult / Book →" })}
+                      </span>
                     </button>
                   </div>
                 </article>
@@ -248,36 +253,33 @@ export default function PujaHavanPage() {
                     </div>
 
                     <div className="mt-6 space-y-2.5 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => openWithService(serviceLabel)}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:from-amber-600 hover:to-orange-600"
-                      >
-                        <span aria-hidden="true">🔥</span>
-                        <span>{t(pkg.ctaLabel)}</span>
-                      </button>
-
-                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        <a
-                          href={`tel:${PANDIT_INFO.primaryPhone}`}
-                          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-rose-700 transition hover:bg-amber-50"
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openWithService(serviceLabel)}
+                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:from-amber-600 hover:to-orange-600"
                         >
-                          <PhoneIcon className="h-4 w-4 shrink-0" />
                           <span>
-                            {t({ hi: "कॉल पर परामर्श करें", en: "Consult on Call" })}
+                            {t({ hi: "परामर्श / बुक करें →", en: "Consult / Book →" })}
                           </span>
-                        </a>
+                        </button>
 
                         <a
                           href={getWhatsAppBookingUrl(locale, whatsappMsg)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-green-300 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-temple-whatsapp transition hover:bg-green-50"
+                          aria-label="WhatsApp"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm transition hover:scale-105 hover:bg-[#1ebe5d]"
                         >
-                          <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                          <span>
-                            {t({ hi: "WhatsApp परामर्श", en: "WhatsApp Inquiry" })}
-                          </span>
+                          <WhatsAppIcon className="h-5 w-5" />
+                        </a>
+
+                        <a
+                          href={`tel:${PANDIT_INFO.primaryPhone}`}
+                          aria-label="Call Now"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300 bg-white text-temple-maroon shadow-2xs transition hover:bg-amber-50"
+                        >
+                          <PhoneIcon className="h-5 w-5" />
                         </a>
                       </div>
                     </div>
@@ -289,7 +291,10 @@ export default function PujaHavanPage() {
         </section>
 
         {/* Part 3: Havan Significance, Types & Process */}
-        <section id="havan" className="border-b border-amber-200 bg-temple-bg py-10 sm:py-12">
+        <section
+          id="havan"
+          className="border-b border-amber-200 bg-temple-bg py-10 sm:py-12"
+        >
           <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6">
             <SectionHeading
               title={{
@@ -460,7 +465,10 @@ export default function PujaHavanPage() {
 
             <div>
               <SectionHeading
-                title={{ hi: "हमारी सेवाएं क्यों चुनें?", en: "Why Choose Our Guidance" }}
+                title={{
+                  hi: "हमारी सेवाएं क्यों चुनें?",
+                  en: "Why Choose Our Guidance",
+                }}
               />
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {WHY_CHOOSE_ITEMS.map((item, idx) => (
@@ -494,7 +502,7 @@ export default function PujaHavanPage() {
                   href={getWhatsAppBookingUrl(locale)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-temple-whatsapp px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-green-700"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-[#1ebe5d]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>

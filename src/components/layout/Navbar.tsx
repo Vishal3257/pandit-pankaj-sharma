@@ -16,7 +16,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-amber-200 bg-temple-bg/95 backdrop-blur">
-      {/* Top Mantra Strip (Clean cream background, no orange bg) */}
+      {/* Top Mantra Strip */}
       <div
         aria-label="Baglamukhi Mantra"
         className="w-full overflow-hidden border-b border-amber-200 bg-temple-bg py-1.5 text-temple-maroon"
@@ -27,9 +27,8 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation Row */}
+      {/* Main Nav Row */}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        {/* Brand Logo + Title */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <img
             src={PANDIT_INFO.logoImage}
@@ -41,7 +40,6 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Nav Links */}
         <nav
           aria-label="Primary Navigation"
           className="hidden items-center gap-1 lg:flex"
@@ -68,14 +66,14 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Side: Instagram & WhatsApp Icon-Only Circle Buttons */}
+        {/* Instagram & WhatsApp Circle Icons */}
         <div className="flex items-center gap-2.5 shrink-0">
           <a
             href="https://instagram.com/vishal_thakur3232"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-fuchsia-600 text-white shadow-sm transition hover:scale-105"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-fuchsia-600 text-white shadow-sm transition hover:scale-105"
           >
             <InstagramIcon className="h-5 w-5" />
           </a>
@@ -90,7 +88,6 @@ export function Navbar() {
             <WhatsAppIcon className="h-5 w-5" />
           </a>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -102,7 +99,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       {mobileMenuOpen && (
         <div className="border-t border-amber-200 bg-temple-bg px-4 py-3 lg:hidden">
           <div className="flex flex-col space-y-1">
