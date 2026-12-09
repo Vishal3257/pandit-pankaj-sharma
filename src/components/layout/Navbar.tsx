@@ -12,9 +12,22 @@ export function Navbar() {
   const { locale, t } = useLanguage();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mantraText = t(PANDIT_INFO.baglamukhiMantra);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-amber-200 bg-temple-bg/95 backdrop-blur">
+      {/* Top Mantra Strip (Clean cream background, no orange bg) */}
+      <div
+        aria-label="Baglamukhi Mantra"
+        className="w-full overflow-hidden border-b border-amber-200 bg-temple-bg py-1.5 text-temple-maroon"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 overflow-x-auto px-4 sm:px-6 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+          <span>{mantraText}</span>
+          <span className="hidden md:inline">{mantraText}</span>
+        </div>
+      </div>
+
+      {/* Main Navigation Row */}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Brand Logo + Title */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
